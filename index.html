@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Essay Mastery: Full Error Analysis Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .card {
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.1);
+        }
+        .reveal-section {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+        }
+        .reveal-section.open {
+            max-height: 500px;
+            opacity: 1;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="py-10 px-4 md:px-8">
+
+    <div class="max-w-3xl mx-auto">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl font-extrabold text-slate-900 tracking-tight mb-3">Writing Improvement Gallery</h1>
+            <p class="text-lg text-slate-600">A comprehensive analysis of 35 distinct writing errors found in student essays.</p>
+        </header>
+        
+        <div id="quiz-container" class="space-y-8">
+            <!-- Cards will be injected here -->
+        </div>
+
+        <footer class="mt-16 text-center text-slate-400 text-sm">
+            Interactive Essay Improvement Tool • Exhaustive Analysis of errors.docx
+        </footer>
+    </div>
+
+    <script>
+        const quizData = [
+            { id: 1, title: "Passive Voice Intro", sentence: "It Often belive that attending university abroad is better.", type: "Grammar & Spelling", explanation: "Uses 'belive' (spelling) and lacks passive voice. Formal essays use 'It is often believed'.", correction: "It is often believed that attending university abroad is better." },
+            { id: 2, title: "Prepositional Phrases", sentence: "Coming to university in for Contly is much better.", type: "Vocabulary & Articles", explanation: "'in for Contly' is nonsensical. Use 'in a foreign country' for clarity.", correction: "Attending university in a foreign country is much better." },
+            { id: 3, title: "Adjective Usage", sentence: "Studying abroad can be over working for some students.", type: "Word Choice", explanation: "'Over working' refers to labor. 'Overwhelming' describes a situation that is too much to handle.", correction: "Studying abroad can be overwhelming for some students." },
+            { id: 4, title: "Subject-Verb Agreement", sentence: "Actually, it depand on the student's dream.", type: "Grammar", explanation: "'It' is singular, so 'depend' must be 'depends'.", correction: "Actually, it depends on the student's dream." },
+            { id: 5, title: "Noun Clauses", sentence: "The first advantage improve your language.", type: "Sentence Structure", explanation: "Missing a linking verb. Use 'is that it improves' to explain the advantage.", correction: "The first advantage is that it improves your language." },
+            { id: 6, title: "Inappropriate Vocabulary", sentence: "Students should talk to the lecher and ask questions.", type: "Vocabulary (Critical)", explanation: "The student likely meant 'lecturer' or 'teacher'. 'Lecher' has a sexual connotation and is a severe error.", correction: "Students should talk to the teacher and ask questions." },
+            { id: 7, title: "Comparative Structure", sentence: "By car or bus better than traveling by plane.", type: "Word Order", explanation: "Lacks a main verb. It should be 'Traveling by car is better than...'", correction: "Traveling by car or bus is better than traveling by plane." },
+            { id: 8, title: "Punctuation & Plurals", sentence: "It will help us in alot of way's.", type: "Punctuation", explanation: "'Alot' is two words. 'Way's' is a plural, not a possessive, so remove the apostrophe.", correction: "It will help us in a lot of ways." },
+            { id: 9, title: "Comparative Adjectives", sentence: "If you study at home, it will be more easy.", type: "Grammar", explanation: "Short adjectives like 'easy' use '-er' (easier) instead of 'more'.", correction: "If you study at home, it will be easier." },
+            { id: 10, title: "Superlative Errors", sentence: "Staying in their country is a beast choice.", type: "Vocabulary", explanation: "'Beast' is a noun. The superlative adjective 'best' is needed.", correction: "Staying in their country is the best choice." },
+            { id: 11, title: "Modal Negation", sentence: "He not will be alone in his home country.", type: "Word Order", explanation: "'Not' must follow the modal verb: 'He will not be alone'.", correction: "He will not be alone in his home country." },
+            { id: 12, title: "Article Spacing", sentence: "Attending university abroad is agood choice.", type: "Spelling", explanation: "'A' and 'good' are separate words.", correction: "Attending university abroad is a good choice." },
+            { id: 13, title: "Conclusion Phrasing", sentence: "In conclusions, both ways are right.", type: "Phrasing", explanation: "The summary phrase is always singular: 'In conclusion'.", correction: "In conclusion, both ways are right." },
+            { id: 14, title: "Idiomatic Errors", sentence: "It will help to Precke the ise.", type: "Idiom (Spelling)", explanation: "The idiom 'break the ice' is misspelled here.", correction: "It will help to break the ice." },
+            { id: 15, title: "Adjective Forms", sentence: "Countries like Africa country don't have universities.", type: "Grammar", explanation: "Use 'African countries' (adjective + plural noun).", correction: "African countries often don't have universities." },
+            { id: 16, title: "Capitalization & Spelling", sentence: "Students Shuld Study in thir home Contry.", type: "Spelling/Cap", explanation: "'Should', 'their', and 'country' are misspelled or incorrectly capitalized.", correction: "Students should study in their home country." },
+            { id: 17, title: "Phrasal Verb Errors", sentence: "Over time they get use of it.", type: "Phrasing", explanation: "The correct expression is 'get used to' something.", correction: "Over time they get used to it." },
+            { id: 18, title: "Possessive Punctuation", sentence: "Ask the teacher Question's.", type: "Punctuation", explanation: "Plural nouns do not need an apostrophe unless they are possessive.", correction: "Ask the teacher questions." },
+            { id: 19, title: "Compound Spacing", sentence: "Living in your home toun.", type: "Spelling", explanation: "'Hometown' is one word, and 'toun' is misspelled.", correction: "Living in your hometown." },
+            { id: 20, title: "Spelling - Vehicles", sentence: "Traveling by plann is expensive.", type: "Spelling", explanation: "'Plann' should be 'plane'.", correction: "Traveling by plane is expensive." },
+            { id: 21, title: "S-V Agreement (Relative)", sentence: "Which take more time than the train.", type: "Grammar", explanation: "'Which' refers to a singular action/item, so use 'takes'.", correction: "Which takes more time than the train." },
+            { id: 22, title: "Word Order - Finance", sentence: "The money will be less spend.", type: "Word Order", explanation: "Correct phrasing is 'The money spent will be less'.", correction: "The money spent will be less." },
+            { id: 23, title: "Spelling - Verbs", sentence: "I will minshin some advantages.", type: "Spelling", explanation: "'Minshin' should be 'mention'.", correction: "I will mention some advantages." },
+            { id: 24, title: "Proper Noun Errors", sentence: "Study in the UKA.", type: "Proper Noun", explanation: "The abbreviation for the United Kingdom is 'UK'.", correction: "Study in the UK." },
+            { id: 25, title: "Adverbial Spacing", sentence: "English is used in evere where.", type: "Spelling", explanation: "'Evere where' should be the single word 'everywhere'.", correction: "English is used everywhere." },
+            { id: 26, title: "Word Choice - Improve", sentence: "So this will be emplove your skills.", type: "Vocabulary", explanation: "'Emplove' is not a word; the student meant 'improve'.", correction: "So this will improve your skills." },
+            { id: 27, title: "Spelling - Culture", sentence: "Exploring a new calctur.", type: "Spelling", explanation: "'Calctur' should be 'culture'.", correction: "Exploring a new culture." },
+            { id: 28, title: "Spelling - Explore", sentence: "You can expor the traditional shops.", type: "Spelling", explanation: "'Expor' should be 'explore'.", correction: "You can explore the traditional shops." },
+            { id: 29, title: "Plural Consistency", sentence: "A traditional place in this country.", type: "Grammar", explanation: "When speaking generally, it is better to use the plural: 'Traditional places'.", correction: "Traditional places in that country." },
+            { id: 30, title: "S-V & Negation", sentence: "Some country don't have a university.", type: "Grammar", explanation: "'Some countries' (plural) matches 'do not'.", correction: "Some countries do not have a university." },
+            { id: 31, title: "Quantifier Errors", sentence: "I will discuss few of this.", type: "Quantifiers", explanation: "Use 'a few of these' when referring to plural points.", correction: "I will discuss a few of these." },
+            { id: 32, title: "Spelling - Another", sentence: "Travel to anther country.", type: "Spelling", explanation: "'Anther' should be 'another'.", correction: "Travel to another country." },
+            { id: 33, title: "Word Forms", sentence: "You will be save at home.", type: "Word Form", explanation: "'Save' is a verb; 'safe' is the adjective needed here.", correction: "You will be safe at home." },
+            { id: 34, title: "Spelling - Fantastic", sentence: "Studying abroad is fantastik.", type: "Spelling", explanation: "English uses 'c', not 'k', at the end: 'fantastic'.", correction: "Studying abroad is fantastic." },
+            { id: 35, title: "Subject-Verb (Options)", sentence: "Both options has good advantages.", type: "Grammar", explanation: "'Both options' is plural, so use 'have'.", correction: "Both options have good advantages." }
+        ];
+
+        function toggle(id) {
+            document.getElementById(id).classList.toggle('open');
+        }
+
+        function createCard(item) {
+            return `
+                <div class="card bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-widest text-indigo-500 bg-indigo-50 px-3 py-1 rounded-full">${item.type}</span>
+                            <span class="text-slate-400 text-sm font-medium">Issue #${item.id}</span>
+                        </div>
+                        
+                        <h3 class="text-xl font-bold text-slate-800 mb-4">${item.title}</h3>
+                        
+                        <div class="bg-red-50 border-l-4 border-red-400 p-4 rounded-r-lg mb-6">
+                            <p class="text-red-700 italic font-medium">"${item.sentence}"</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <button onclick="toggle('exp-${item.id}')" class="w-full bg-slate-800 text-white font-bold py-3 rounded-xl hover:bg-slate-900 transition-colors">
+                                Explain the Error
+                            </button>
+                            <button onclick="toggle('cor-${item.id}')" class="w-full bg-emerald-500 text-white font-bold py-3 rounded-xl hover:bg-emerald-600 transition-colors">
+                                Reveal Correction
+                            </button>
+                        </div>
+
+                        <div id="exp-${item.id}" class="reveal-section">
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                                <h4 class="text-slate-900 font-bold mb-1 flex items-center">
+                                    <svg class="w-4 h-4 mr-2 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z"></path></svg>
+                                    Why is this wrong?
+                                </h4>
+                                <p class="text-slate-600 text-sm leading-relaxed">${item.explanation}</p>
+                            </div>
+                        </div>
+
+                        <div id="cor-${item.id}" class="reveal-section">
+                            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+                                <h4 class="text-emerald-900 font-bold mb-1 flex items-center">
+                                    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                    Improved Sentence:
+                                </h4>
+                                <p class="text-emerald-800 font-bold text-lg">${item.correction}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        window.onload = () => {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = quizData.map(createCard).join('');
+        };
+    </script>
+</body>
+</html>
